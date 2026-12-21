@@ -227,6 +227,24 @@ td select[data-kurumsec]{min-width:180px}
 .kurumtag{background:#eef0ff;color:#3730a3;display:inline-flex;align-items:center;gap:4px}
 .kurumtag.yok{background:#f1f1f4;color:#5f6368}
 .had{flex-wrap:wrap}
+#kseviyeler button{display:flex;flex-direction:column;align-items:center;min-width:46px;border-radius:12px;padding:5px 10px;line-height:1.2}
+#kseviyeler small{font-size:10px;color:#b7791f}#kseviyeler .on small{color:#ffe08a}
+.kod-ust{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.kod-ana{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.kod-ana{grid-template-columns:minmax(0,1fr)}}
+.kod-oyun{background:#1a2040;border-radius:14px;padding:10px;display:flex;justify-content:center}.kod-oyun canvas{max-width:100%;height:auto;border-radius:8px}
+.kod-arac{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:10px;flex-wrap:wrap}.kod-arac label{display:flex;gap:6px;align-items:center}.kod-arac select{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line)}
+.k-lejant{font-size:13px;margin-bottom:0}
+.kod-editor{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#14172b;height:300px}
+.kod-editor:focus-within{outline:2px solid var(--pri)}
+.kod-editor pre{margin:0;padding:12px 8px;color:#8a91c4;text-align:right;font:14px/21px ui-monospace,Consolas,monospace;background:#101326;overflow:hidden;min-width:34px;user-select:none}
+.kod-editor textarea{flex:1;min-width:0;border:0;outline:0;resize:none;background:transparent;color:#e8ecff;font:14px/21px ui-monospace,Consolas,monospace;padding:12px;white-space:pre;overflow:auto;tab-size:4}
+#kkonsol{margin-top:12px;background:#101326;color:#d7dcff;border-radius:12px;padding:10px 12px;font:13px/1.5 ui-monospace,Consolas,monospace;min-height:80px;max-height:180px;overflow:auto}
+.k-hata{color:#ff9b93}.k-uyari{color:#ffd37a}.k-basari{color:#7ee8a8;font-weight:700}.k-bilgi{color:#9aa3d8}.k-cikti{color:#d7dcff;white-space:pre-wrap}
+.k-ipucu{background:#fff8e6;border-radius:12px;padding:10px 12px 10px 30px;margin:12px 0 0}
+.k-ref{margin-top:12px}.k-ref code{background:#eef0fb;padding:1px 6px;border-radius:6px}
+.kod-yildizlar{display:flex;gap:8px;flex-wrap:wrap}.kod-yildizlar span{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:4px 8px;border-radius:10px;background:#f1f1f4;color:#5f6368;font-weight:700}.kod-yildizlar .tamam{background:#e3f5ea;color:#14804a}.kod-yildizlar small{font-size:10px;color:#b7791f}
+.btn[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -264,7 +282,7 @@ odevler:[{id:1,ders:'d3',baslik:'Hesap makinesi programı',tur:'Proje',hafta:3,a
 {id:3,ders:'d3',baslik:'Değişkenlerle tanışma',tur:'Alıştırma',hafta:2,aciklama:'Adınızı, yaşınızı ve sevdiğiniz dersi değişkenlerde tutup ekrana yazdırın.',kazanim:'Değişken tanımlar ve kullanır',son:'2026-11-20',saat:'23:59',puan:100,sure:20,bicim:['Yazılı cevap'],veliNot:'',teslim:{'Ada Y.':{tarih:'2026-11-19',metin:'Üç değişken tanımlayıp print ile yazdırdım.',link:'',dosya:null,gec:false,sonuc:'tamam',puan:90,yorum:'Güzel çalışma. Değişken adlarını daha açıklayıcı seçebilirsin.'}}},
 {id:2,ders:'d1',baslik:'Agent ile köprü kur',tur:'Proje',hafta:3,aciklama:'Agent komutlarını kullanarak nehrin üzerine 10 blokluk bir köprü kurun.',kazanim:'Döngü ile tekrar eden işleri otomatikleştirir',son:'2026-11-29',saat:'20:00',puan:100,sure:30,bicim:['Dosya','Bağlantı'],veliNot:'',teslim:{'Ada Y.':{tarih:'2026-11-26',metin:'Köprüyü döngü kullanarak kurdum.',link:'',dosya:null,gec:false,sonuc:'',puan:'',yorum:''}}}],
 odemeler:[{ogr:'Ada Y.',ne:'Python Ortaokul 1. taksit',tutar:2250,ok:true},{ogr:'Ada Y.',ne:'Python Ortaokul 2. taksit',tutar:2250,ok:false},{ogr:'Ada Y.',ne:'Minecraft Education Edition',tutar:3200,ok:true}],
-basvuru:[]
+basvuru:[],kodIlerleme:{}
 };
 
 /* Özgün ders çizimleri (400x250) */
@@ -330,7 +348,7 @@ const [baslik,metin]=metni(d);
 const ik=[['✦','#d9ccff'],['★','#c8ecd8'],['✎','#ffe6b0'],['➜','#c9ecf3']];
 return `<section class="kaz"><div><span class="kaz-ust">${E(d.ad)} · ${d.hafta} hafta · ${E(d.hoca)}</span><h1>${tam?baslik:'Kazanımlar'}</h1><p>${metin}</p><ul>${d.kaz.map((k,i)=>`<li><span style="background:${ik[i%4][1]}">${ik[i%4][0]}</span>${E(k)}</li>`).join('')||'<li>Öğretmen henüz kazanım eklemedi.</li>'}</ul>${tam?`<button class="btn big beyaz" data-a="basvur" data-v="${d.id}">Derse başvurun</button><small>Program ücreti ${d.fiyat.toLocaleString('tr')} TL (örnek)</small>`:''}</div><img src="${kolaj(d)}" alt="${E(d.ad)} dersi görsel kolajı"></section>`}
 /* İkonlar: Lucide (ISC lisansı) */
-const IKON={"activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />", "ad": "<path d=\"M10 13H6\" /> <path d=\"M10 15v-4a2 2 0 0 0-4 0v4\" /> <path d=\"M14 14.5a.5.5 0 0 0 .5.5h1a2.5 2.5 0 0 0 2.5-2.5v-1A2.5 2.5 0 0 0 15.5 9h-1a.5.5 0 0 0-.5.5z\" /> <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" />", "backpack": "<path d=\"M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\" /> <path d=\"M8 10h8\" /> <path d=\"M8 18h8\" /> <path d=\"M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6\" /> <path d=\"M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\" />", "book-open": "<path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\" />", "building-2": "<path d=\"M10 12h4\" /> <path d=\"M10 8h4\" /> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />", "calendar": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />", "calendar-check": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"m9 15 2 2 4-4\" />", "calendar-days": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M8 13h.01\" /> <path d=\"M12 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M8 17h.01\" /> <path d=\"M12 17h.01\" /> <path d=\"M16 17h.01\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "chart-pie": "<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\" /> <path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "circle-check-big": "<path d=\"M21.801 10A10 10 0 1 1 17 3.335\" /> <path d=\"m9 11 3 3L22 4\" />", "circle-plus": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M8 12h8\" /> <path d=\"M12 8v8\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />", "code-xml": "<path d=\"m18 16 4-4-4-4\" /> <path d=\"m6 8-4 4 4 4\" /> <path d=\"m14.5 4-5 16\" />", "file-pen-line": "<path d=\"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z\" /> <path d=\"M14.487 7.858A1 1 0 0 1 14 7V2\" /> <path d=\"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516\" /> <path d=\"M8 18h1\" />", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />", "heart-handshake": "<path d=\"M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762\" />", "image-up": "<path d=\"M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21\" /> <path d=\"m14 19.5 3-3 3 3\" /> <path d=\"M17 22v-5.5\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" />", "inbox": "<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\" /> <path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\" />", "layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" />", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />", "minus": "<path d=\"M5 12h14\" />", "notebook-pen": "<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\" /> <path d=\"M2 6h4\" /> <path d=\"M2 10h4\" /> <path d=\"M2 14h4\" /> <path d=\"M2 18h4\" /> <path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" />", "play": "<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />", "presentation": "<path d=\"M2 3h20\" /> <path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\" /> <path d=\"m7 21 5-5 5 5\" />", "receipt": "<path d=\"M12 17V7\" /> <path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\" /> <path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\" />", "rocket": "<path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\" /> <path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\" /> <path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\" /> <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\" />", "route": "<path d=\"M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" />", "save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" /> <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" /> <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" />", "school": "<path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M18 4.933V21\" /> <path d=\"m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6\" /> <path d=\"m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11\" /> <path d=\"M6 4.933V21\" /> <circle cx=\"12\" cy=\"9\" r=\"2\" />", "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" />", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" />", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "trash-2": "<path d=\"M10 11v6\" /> <path d=\"M14 11v6\" /> <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /> <path d=\"M3 6h18\" /> <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />", "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\" /> <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\" /> <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\" /> <path d=\"M4 22h16\" /> <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\" /> <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\" />", "user-plus": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" /> <line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" />", "user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\" /> <path d=\"M20 21a8 8 0 0 0-16 0\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "video": "<path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\" /> <rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />", "mail": "<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /> <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" />", "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />", "power": "<path d=\"M12 2v10\" /> <path d=\"M18.4 6.6a9 9 0 1 1-12.77.04\" />", "log-out": "<path d=\"m16 17 5-5-5-5\" /> <path d=\"M21 12H9\" /> <path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />", "file-check": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"m9 15 2 2 4-4\" />", "message-square": "<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\" />", "send": "<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /> <path d=\"m21.854 2.147-10.94 10.939\" />", "list-checks": "<path d=\"M13 5h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 19h8\" /> <path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "message-circle": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" />", "link": "<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\" /> <path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\" />", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\" /> <circle cx=\"12\" cy=\"8\" r=\"6\" />", "upload": "<path d=\"M12 3v12\" /> <path d=\"m17 8-5-5-5 5\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "paperclip": "<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\" />", "download": "<path d=\"M12 15V3\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <path d=\"m7 10 5 5 5-5\" />", "trending-up": "<path d=\"M16 7h6v6\" /> <path d=\"m22 7-8.5 8.5-5-5L2 17\" />", "megaphone": "<path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\" /> <path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\" /> <path d=\"M8 6v8\" />"};
+const IKON={"activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />", "ad": "<path d=\"M10 13H6\" /> <path d=\"M10 15v-4a2 2 0 0 0-4 0v4\" /> <path d=\"M14 14.5a.5.5 0 0 0 .5.5h1a2.5 2.5 0 0 0 2.5-2.5v-1A2.5 2.5 0 0 0 15.5 9h-1a.5.5 0 0 0-.5.5z\" /> <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" />", "backpack": "<path d=\"M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\" /> <path d=\"M8 10h8\" /> <path d=\"M8 18h8\" /> <path d=\"M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6\" /> <path d=\"M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\" />", "book-open": "<path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\" />", "building-2": "<path d=\"M10 12h4\" /> <path d=\"M10 8h4\" /> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />", "calendar": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />", "calendar-check": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"m9 15 2 2 4-4\" />", "calendar-days": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M8 13h.01\" /> <path d=\"M12 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M8 17h.01\" /> <path d=\"M12 17h.01\" /> <path d=\"M16 17h.01\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "chart-pie": "<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\" /> <path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "circle-check-big": "<path d=\"M21.801 10A10 10 0 1 1 17 3.335\" /> <path d=\"m9 11 3 3L22 4\" />", "circle-plus": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M8 12h8\" /> <path d=\"M12 8v8\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />", "code-xml": "<path d=\"m18 16 4-4-4-4\" /> <path d=\"m6 8-4 4 4 4\" /> <path d=\"m14.5 4-5 16\" />", "file-pen-line": "<path d=\"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z\" /> <path d=\"M14.487 7.858A1 1 0 0 1 14 7V2\" /> <path d=\"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516\" /> <path d=\"M8 18h1\" />", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />", "heart-handshake": "<path d=\"M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762\" />", "image-up": "<path d=\"M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.814.014L6 21\" /> <path d=\"m14 19.5 3-3 3 3\" /> <path d=\"M17 22v-5.5\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" />", "inbox": "<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\" /> <path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\" />", "layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /> <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" />", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />", "minus": "<path d=\"M5 12h14\" />", "notebook-pen": "<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\" /> <path d=\"M2 6h4\" /> <path d=\"M2 10h4\" /> <path d=\"M2 14h4\" /> <path d=\"M2 18h4\" /> <path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" />", "play": "<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />", "presentation": "<path d=\"M2 3h20\" /> <path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\" /> <path d=\"m7 21 5-5 5 5\" />", "receipt": "<path d=\"M12 17V7\" /> <path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\" /> <path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\" />", "rocket": "<path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\" /> <path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\" /> <path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\" /> <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\" />", "route": "<path d=\"M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" />", "save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" /> <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" /> <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" />", "school": "<path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M18 4.933V21\" /> <path d=\"m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6\" /> <path d=\"m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11\" /> <path d=\"M6 4.933V21\" /> <circle cx=\"12\" cy=\"9\" r=\"2\" />", "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" />", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" />", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "trash-2": "<path d=\"M10 11v6\" /> <path d=\"M14 11v6\" /> <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /> <path d=\"M3 6h18\" /> <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />", "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\" /> <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\" /> <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\" /> <path d=\"M4 22h16\" /> <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\" /> <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\" />", "user-plus": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" /> <line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" />", "user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\" /> <path d=\"M20 21a8 8 0 0 0-16 0\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "video": "<path d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\" /> <rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />", "mail": "<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /> <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" />", "phone": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />", "power": "<path d=\"M12 2v10\" /> <path d=\"M18.4 6.6a9 9 0 1 1-12.77.04\" />", "log-out": "<path d=\"m16 17 5-5-5-5\" /> <path d=\"M21 12H9\" /> <path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />", "file-check": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"m9 15 2 2 4-4\" />", "message-square": "<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\" />", "send": "<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /> <path d=\"m21.854 2.147-10.94 10.939\" />", "list-checks": "<path d=\"M13 5h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 19h8\" /> <path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" />", "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "message-circle": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" />", "link": "<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\" /> <path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\" />", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\" /> <circle cx=\"12\" cy=\"8\" r=\"6\" />", "upload": "<path d=\"M12 3v12\" /> <path d=\"m17 8-5-5-5 5\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "paperclip": "<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\" />", "download": "<path d=\"M12 15V3\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <path d=\"m7 10 5 5 5-5\" />", "trending-up": "<path d=\"M16 7h6v6\" /> <path d=\"m22 7-8.5 8.5-5-5L2 17\" />", "megaphone": "<path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\" /> <path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\" /> <path d=\"M8 6v8\" />", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" />", "terminal": "<path d=\"M12 19h8\" /> <path d=\"m4 17 6-6-6-6\" />", "gem": "<path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\" /> <path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\" /> <path d=\"M2 9h20\" />", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\" />", "gauge": "<path d=\"m12 14 4-4\" /> <path d=\"M3.34 19a10 10 0 1 1 17.32 0\" />"};
 const SIMDI=3; // örnek veride dönemin bulunduğu hafta
 const roller={admin:'Admin',kurum:'Kurum',ogretmen:'Öğretmen',ogrenci:'Öğrenci',veli:'Veli'};
 const kisi={admin:'Sistem Yöneticisi',kurum:'Örnek Kurum A',ogretmen:'Mert Kaya',ogrenci:'Ada Y.',veli:'Selin Y.'};
@@ -393,8 +411,8 @@ ${kazPanel(d,true)}`}
 function giris(){return `<h1>Oturum aç</h1><form class="card" data-f="oturum">${alan('eposta','E-posta','email','autocomplete="username"')}${alan('sifre','Şifre','password','autocomplete="current-password"')}<div><button class="btn">Giriş yap</button></div></form><p class="mut">Hesabınızı kurumunuz açar.</p><h2>Örnek veriyle gezin</h2><p class="mut">Şifresizdir; yaptığınız değişiklikler kaydedilmez.</p><div class="grid giris">${Object.keys(roller).map(r=>`<div class="card" style="--p:${TEMA[r][0]}"><span class="buyuk">${I(TEMA[r][2],28)}</span><h3>${roller[r]}</h3><p class="mut">${r=='admin'?'Örnek yönetici':E(JSON.parse(ORNEK).kisi[r])}</p><button class="btn" data-a="gir" data-v="${r}">${roller[r]} olarak gir</button></div>`).join('')}</div>`}
 function kayit(){return `<h1>Kaydol</h1><p class="mut">Veli, öğrenci ve öğretmen başvurur; admin onaylar. Kurum hesabını admin açar. Gerçek bilgi girmeyin.</p>${form('kayit',secim('tip','Rol',['Veli','Öğrenci','Öğretmen'])+alan('ad','Ad soyad'),'Başvuru gönder')}`}
 
-const sekme={admin:['Özet','Kurumlar','Öğretmenler','Dersler','Veliler','Öğrenciler','Başvurular'],kurum:['Özet','Öğretmenler','Dersler','Veliler','Öğrenciler'],ogretmen:['Kazanım ve plan','Yoklama','Ödevler','Öğrencilerim','Ders kayıtları'],ogrenci:['Haftalarım','Ödevlerim','Ders kayıtları'],veli:['Genel durum','Yoklama','Ödevler','Ödemeler','Ders kayıtları','Yazılı Onaylar']};
-const sIkon={admin:['layout-dashboard','building-2','graduation-cap','book-open','users','backpack','inbox'],kurum:['layout-dashboard','graduation-cap','book-open','users','backpack'],ogretmen:['target','calendar-check','notebook-pen','users','video'],ogrenci:['route','notebook-pen','video'],veli:['layout-dashboard','calendar-check','notebook-pen','wallet','video','file-check']};
+const sekme={admin:['Özet','Kurumlar','Öğretmenler','Dersler','Veliler','Öğrenciler','Başvurular'],kurum:['Özet','Öğretmenler','Dersler','Veliler','Öğrenciler'],ogretmen:['Kazanım ve plan','Yoklama','Ödevler','Öğrencilerim','Ders kayıtları'],ogrenci:['Haftalarım','Ödevlerim','Ders kayıtları','Kod atölyesi'],veli:['Genel durum','Yoklama','Ödevler','Ödemeler','Ders kayıtları','Yazılı Onaylar']};
+const sIkon={admin:['layout-dashboard','building-2','graduation-cap','book-open','users','backpack','inbox'],kurum:['layout-dashboard','graduation-cap','book-open','users','backpack'],ogretmen:['target','calendar-check','notebook-pen','users','video'],ogrenci:['route','notebook-pen','video','code-xml'],veli:['layout-dashboard','calendar-check','notebook-pen','wallet','video','file-check']};
 const TEMA={admin:['#4f46e5','#7c3aed','shield-check','Platformun tamamı tek ekranda',['chart-column','settings','building-2']],kurum:['#0f766e','#0891b2','building-2','Kurumunuzun eğitim görünümü',['users','book-open','graduation-cap']],ogretmen:['#c2410c','#db2777','presentation','Dersinizi planlayın, sınıfınızı takip edin',['notebook-pen','calendar-check','lightbulb']],ogrenci:['#1d4ed8','#7c3aed','rocket','Yolculuğunda hangi haftadasın, gör',['star','trophy','code-xml']],veli:['#047857','#1d4ed8','heart-handshake','Çocuğunuzun gelişimi bir bakışta',['chart-column','calendar-check','wallet']]};
 const I=(n,b=18)=>`<svg class="ik" width="${b}" height="${b}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKON[n]||''}</svg>`;
 const RENK=['#4f46e5','#0891b2','#db2777','#ea580c','#059669','#7c3aed'];
@@ -530,7 +548,8 @@ if(db.dersler.some(d=>d.hoca==v))toast('Atanmış dersi olan öğretmen silineme
 else if(hg.sil!=v)hg.sil=v;
 else{db.hocalar.splice(db.hocalar.indexOf(v),1);delete hocaKayit[v];hg.sil=null;toast('Öğretmen silindi')}}
 if(a!='hsil')hg.sil=null}
-const sGrup={admin:{0:'Genel',1:'Kurulum sırası',6:'İşlemler'},kurum:{0:'Genel',1:'Kurulum sırası'},ogretmen:{0:'Ders yönetimi',3:'Sınıf',4:'İçerik'},ogrenci:{0:'Derslerim'},veli:{0:'Takip',3:'Finans',4:'İçerik',5:'Belgeler'}};
+const sekN=r=>r=='ogrenci'&&!kodVar(ob(kisi.ogrenci))?3:sekme[r].length;
+const sGrup={admin:{0:'Genel',1:'Kurulum sırası',6:'İşlemler'},kurum:{0:'Genel',1:'Kurulum sırası'},ogretmen:{0:'Ders yönetimi',3:'Sınıf',4:'İçerik'},ogrenci:{0:'Derslerim',3:'Pratik'},veli:{0:'Takip',3:'Finans',4:'İçerik',5:'Belgeler'}};
 const sSayi=(r,i)=>{const n=r=='admin'?{1:db.kurumlar.length,2:db.hocalar.length,3:db.dersler.length,4:db.veliler.length,5:db.ogrenciler.length,6:db.basvuru.length}[i]:r=='kurum'?{1:db.hocalar.length,2:db.dersler.length,3:db.veliler.length,4:db.ogrenciler.length}[i]:undefined;return n===undefined?'':`<em>${n}</em>`};
 const duzeyAlani=()=>`<fieldset class="tum duzeyler"><legend>Düzey (birden fazla seçebilirsiniz)</legend>${DUZEY.map(x=>`<label><input type="checkbox" name="duzey" value="${x}"> ${x}</label>`).join('')}</fieldset>`;
 const haftaSatiri=(i,k='',z='')=>`<fieldset class="hsatir"><legend>${i}. hafta</legend><label>Konu<input name="k${i}" value="${E(k)}"></label><label>Kazanım<input name="z${i}" value="${E(z)}"></label></fieldset>`;
@@ -617,6 +636,7 @@ Object.keys(db.yokNot).forEach(k=>{const [d,h,a]=k.split('|');if(a==eski){db.yok
 db.odevler.forEach(x=>{if(eski in x.teslim){x.teslim[yeni]=x.teslim[eski];delete x.teslim[eski]}if(x.hedef)x.hedef=x.hedef.map(a=>a==eski?yeni:a)});
 db.odemeler.forEach(p=>{if(p.ogr==eski)p.ogr=yeni});
 if(db.riza[eski]){db.riza[yeni]=db.riza[eski];delete db.riza[eski]}
+if(db.kodIlerleme[eski]){db.kodIlerleme[yeni]=db.kodIlerleme[eski];delete db.kodIlerleme[eski]}
 if(kisi.ogrenci==eski)kisi.ogrenci=yeni}
 function ogrKaydet(f,x){
 const fd=new FormData(f),eski=x.eski,dersler=fd.getAll('dersler');
@@ -649,7 +669,7 @@ if(a=='kfiltre')g.durum=v;
 if(a=='kdurum'){if(t=='ogr'){const o=ob(v);o.aktif=o.aktif===false}else{const k=veliKayit[v]||(veliKayit[v]=vk(v));k.aktif=!k.aktif}}
 if(a=='ksil'){
 const engel=t=='ogr'?(v==kisi.ogrenci||Object.keys(db.yoklama).some(k=>k.endsWith('|'+v))||db.odemeler.some(p=>p.ogr==v)?'Yoklama veya ödeme kaydı olan öğrenci silinemez. Pasife alabilirsiniz.':''):(v==kisi.veli||db.ogrenciler.some(o=>o.veli==v)?'Öğrencisi olan veli silinemez. Pasife alabilirsiniz.':'');
-if(engel)toast(engel);else if(g.sil!=v)g.sil=v;else{if(t=='ogr'){db.ogrenciler.splice(db.ogrenciler.findIndex(o=>o.ad==v),1);delete db.riza[v];db.odevler.forEach(x=>delete x.teslim[v])}else{db.veliler.splice(db.veliler.indexOf(v),1);delete veliKayit[v]}g.sil=null;toast('Kayıt silindi')}}
+if(engel)toast(engel);else if(g.sil!=v)g.sil=v;else{if(t=='ogr'){db.ogrenciler.splice(db.ogrenciler.findIndex(o=>o.ad==v),1);delete db.riza[v];delete db.kodIlerleme[v];db.odevler.forEach(x=>delete x.teslim[v])}else{db.veliler.splice(db.veliler.indexOf(v),1);delete veliKayit[v]}g.sil=null;toast('Kayıt silindi')}}
 if(a!='ksil')g.sil=null}
 
 // ders yönetimi ve öğretmen atama (admin ve kurum)
@@ -854,7 +874,7 @@ if(tab==0){const p=d.plan[sec.h-1];return ust+kazPanel(d)+blok('circle-plus','Ka
 if(tab==1)return ust+yoklamaBlok(d,ogr);
 if(tab==2)return ust+odevHoca(d,ogr);
 if(tab==4)return ust+rizaOzet(d)+kayitHoca(d);
-return ust+`<p class="not">${I('lock',16)} Öğretmen veli, iletişim ve ödeme bilgilerini görmez.</p>`+blok('users','Öğrencilerim',`<div class="kisiler">${ogr.map(o=>`<div class="kisi">${avatar(o.ad,64)}<b>${E(o.ad)}</b><small>${E(o.sinif)}</small>${halka(oran(d.id,o.ad),'Devam','#059669')}</div>`).join('')}</div>`)}
+return ust+`<p class="not">${I('lock',16)} Öğretmen veli, iletişim ve ödeme bilgilerini görmez.</p>`+blok('users','Öğrencilerim',`<div class="kisiler">${ogr.map(o=>`<div class="kisi">${avatar(o.ad,64)}<b>${E(o.ad)}</b><small>${E(o.sinif)}</small>${kodSay(o.ad).n||(bulut&&kodVar(o))?`<small class="mut">Kod atölyesi: ${kodSay(o.ad).n}/${KSEVIYE.length}</small>`:''}${halka(oran(d.id,o.ad),'Devam','#059669')}</div>`).join('')}</div>`)}
 
 function ogrPanel(veli){
 const o=ob(kisi.ogrenci);if(!o)return bos('Hesabınıza bağlı öğrenci yok.');const l=o.dersler.map(D).filter(Boolean);
@@ -865,20 +885,272 @@ const odeme=db.odemeler.filter(p=>p.ogr==o.ad),borc=odeme.filter(p=>!p.ok).reduc
 const halkalar=`<div class="halkalar">${halka(Math.round(100*simdi(d)/d.hafta),`${simdi(d)}. hafta / ${d.hafta}`,'#4f46e5')}${halka(devam,'Derse devam','#059669')}${halka(odev.length?Math.round(100*teslim/odev.length):null,`Ödev ${teslim}/${odev.length}`,'#ea580c')}</div>`;
 const odevT=()=>odevOgr(d,o,veli);
 const yokT=()=>blok('route','Hafta hafta işlenenler',`<ol class="zaman">${d.plan.map((p,i)=>{const gelmis=i<simdi(d),k=`${d.id}|${i+1}|${o.ad}`,v=db.yoklama[k];return `<li class="${i+1<simdi(d)?'gecti':i+1==simdi(d)?'simdi':''}"><i>${i+1}</i><div><b>${E(p.konu)}</b>${hk(p)}${gelmis?aciklama(k)+dersNotu(d.id,i+1):''}<div class="mut">${i+1==simdi(d)?'Bu hafta':gelmis?'İşlendi':'Sırada'}</div></div>${gelmis?durum(v):I('lock',16)}${gelmis&&['yok','mazeret','erken'].includes(v)?(kayitAl(d.id,i+1)?izleBtn(d.id,i+1):'<span class="mut">Kayıt henüz yüklenmedi</span>'):gelmis&&kayitAcik(d.id,i+1,o.ad)?izleBtn(d.id,i+1):''}</li>`}).join('')}</ol>`);
+if(!veli&&tab==3&&kodVar(o))return kodSayfa(o);
 if(!veli)return dersSec(l)+(tab==0?halkalar+yokT():tab==2?kayitOgr(d,o,false):odevT());
 if(tab==3)return kutular([['circle-check-big','Ödenen',tl(odendi),'#059669'],['clock','Bekleyen',tl(borc),'#ea580c'],['receipt','Kayıt sayısı',odeme.length,'#4f46e5']])+blok('wallet','Ödeme geçmişi',`<div class="liste">${odeme.map(p=>`<div class="satir"><div class="kim"><span class="buyuk">${I('receipt',22)}</span><div><b>${E(p.ne)}</b><div class="mut">${tl(p.tutar)}</div></div></div>${p.ok?'<span class="tag ok">Ödendi</span>':'<span class="tag bad">Bekliyor</span>'}</div>`).join('')}</div>`);
 if(tab==4)return rizaKart(o)+dersSec(l)+kayitOgr(d,o,true);
 if(tab==5)return onaySayfa(o);
 if(tab==1)return dersSec(l)+halkalar+yokT();if(tab==2)return dersSec(l)+odevT();
-return `<div class="profil">${avatar(o.ad,72)}<div><b>${E(o.ad)}</b><div class="mut">${E(o.sinif)} · ${l.length} derse kayıtlı</div></div></div>`+rizaKart(o)+dersSec(l)+halkalar+kutular([['user-round','Öğretmen',E(d.hoca),'#4f46e5'],['notebook-pen','Bekleyen ödev',odev.length-teslim,'#db2777'],['wallet','Bekleyen ödeme',tl(borc),'#ea580c']])+kazPanel(d)}
+return `<div class="profil">${avatar(o.ad,72)}<div><b>${E(o.ad)}</b><div class="mut">${E(o.sinif)} · ${l.length} derse kayıtlı</div></div></div>`+rizaKart(o)+kodBlokVeli(o)+dersSec(l)+halkalar+kutular([['user-round','Öğretmen',E(d.hoca),'#4f46e5'],['notebook-pen','Bekleyen ödev',odev.length-teslim,'#db2777'],['wallet','Bekleyen ödeme',tl(borc),'#ea580c']])+kazPanel(d)}
 
 function panelim(){
 if(!rol)return giris();
 const ic=rol=='ogretmen'?hocaPanel():rol=='ogrenci'?ogrPanel(false):rol=='veli'?ogrPanel(true):panel[rol][tab]();
 const [c1,c2,ikon,slogan,suslar]=TEMA[rol];
-return `<div class="pano" style="--p:${c1};--p2:${c2}"><aside><div class="ben"><span class="rozet">${I(ikon,30)}</span><b>${E(kisi[rol])}</b><small>${roller[rol]} paneli</small></div><nav class="tabs">${sekme[rol].map((s,i)=>`${sGrup[rol][i]?`<p class="grup">${sGrup[rol][i]}</p>`:''}<button data-a="tab" data-v="${i}" class="${i==tab?'on':''}">${I(sIkon[rol][i],20)}<span>${s}</span>${sSayi(rol,i)}</button>`).join('')}</nav></aside>
+return `<div class="pano" style="--p:${c1};--p2:${c2}"><aside><div class="ben"><span class="rozet">${I(ikon,30)}</span><b>${E(kisi[rol])}</b><small>${roller[rol]} paneli</small></div><nav class="tabs">${sekme[rol].slice(0,sekN(rol)).map((s,i)=>`${sGrup[rol][i]?`<p class="grup">${sGrup[rol][i]}</p>`:''}<button data-a="tab" data-v="${i}" class="${i==tab?'on':''}">${I(sIkon[rol][i],20)}<span>${s}</span>${sSayi(rol,i)}</button>`).join('')}</nav></aside>
 <div class="icerik"><div class="karsila"><div><small>${roller[rol]} paneli</small><h1>${sekme[rol][tab]}</h1><p>${slogan}${rol=='veli'?' · Öğrenciniz: '+E(kisi.ogrenci):''}</p></div><div class="sus" aria-hidden="true">${suslar.map(s=>`<span>${I(s,34)}</span>`).join('')}</div></div>${bulut&&rol=='veli'&&db.ogrenciler.length>1?`<div class="chips">${db.ogrenciler.map(o=>`<button data-a="cocuk" data-v="${E(o.ad)}" class="${o.ad==kisi.ogrenci?'on':''}">${E(o.ad)}</button>`).join('')}</div>`:''}${ic}</div></div>`}
-function ciz(){const h=location.hash.slice(1);header();$('#serit').textContent=bulut?'Deneme sürümü: bilgiler sunucuda saklanır. Hukuki onay tamamlanmadan gerçek kişi, özellikle çocuk bilgisi girmeyin.':bulutVar&&!demo?'Deneme sürümü: dersler ve ücretler örnektir. Gerçek bilgi girmeyin.':'Örnek mod: tüm kişiler ve veriler örnektir. Değişiklikler sayfa yenilenince sıfırlanır.';$('#app').innerHTML=h=='giris'&&bulut?panelim():h=='sifre'&&bulut?sifreSayfa():h=='giris'?giris():h=='kayit'?kayit():h=='panel'?panelim():D(h)?detay(D(h)):ana();if(bulut)document.querySelectorAll('#app input[type=file]:not([data-foto])').forEach(i=>{i.disabled=true;i.title='Dosya yükleme henüz açık değil'})}
+/* ===== Kod atölyesi: gerçek Python (Pyodide), hero görevleri ===== */
+const KSEVIYE=[
+{ad:'İlk adım',konu:'Fonksiyon çağırma',yon:1,par:4,amac:'Kahramanı bitiş bayrağına ulaştır.',
+ harita:['######','S...F#','######'],
+ baslangic:'# Kahramanı bayrağa kadar yürüt\nileri_git()\n',
+ ipucu:['ileri_git() kahramana bir adım attırır.','Parantezin içine sayı yazarsan o kadar adım atar: ileri_git(3).']},
+{ad:'Dönüş yap',konu:'Sıralı komutlar',yon:1,par:5,amac:'Bayrağa ulaş. Kahraman dönmeden yön değiştirmez.',
+ harita:['S...#.','###.#.','.F..#.'],
+ baslangic:'ileri_git(3)\n# şimdi sağa dönmen gerekiyor\n',
+ ipucu:['saga_don() ve sola_don() kahramanı çevirir, adım attırmaz.','Önce 3 adım ileri, sonra sağa dön, 2 adım ileri, sağa dön, 2 adım ileri.']},
+{ad:'Döngü',konu:'for döngüsü',yon:1,par:5,amac:'Kristallerin hepsini topla ve bayrağa ulaş. Kristal üstünden geçince toplanır.',
+ harita:['S.###','#*.##','##.*#','###.*','####F'],
+ baslangic:'# Aynı hareketleri tekrar tekrar yazmak yerine döngü kullan\nfor i in range(4):\n    ileri_git()\n',
+ ipucu:['for i in range(4): altındaki girintili satırları 4 kez çalıştırır.','Merdiven deseni: ileri, sağa dön, ileri, sola dön. Bunu 4 kez tekrar et.']},
+{ad:'Değişken',konu:'Değişkenler',yon:1,par:4,amac:'Kristalleri topla, bayrağa ulaş. Yol kenarı hep aynı uzunlukta.',
+ harita:['S.*...','#####.','#####*','#####.','#####.','#####F'],
+ baslangic:'uzunluk = 5\n# uzunluk değişkenini iki yerde kullan\n',
+ ipucu:['Değişken bir değeri saklar: uzunluk = 5. Sonra ileri_git(uzunluk) yazabilirsin.','İleri git, sağa dön, yine ileri git.']},
+{ad:'Duvara kadar',konu:'while döngüsü',yon:1,par:5,amac:'Ne kadar yürüyeceğini bilmiyorsun: yol açık olduğu sürece ilerle.',
+ harita:['S.*.....','#######.','#######.','#######*','#######F'],
+ baslangic:'# Önün açık olduğu sürece ilerle\nwhile yol_acik():\n    \n',
+ ipucu:['yol_acik() önünde duvar yoksa True verir.','while yol_acik(): altına ileri_git() yaz. Duvara gelince sağa dön ve tekrar et.']},
+{ad:'Karar ver',konu:'if ve else',yon:1,par:6,amac:'Spiral yolu bitişe kadar takip et. Bayrak merkezde.',
+ harita:['S..*...','######.','..*.F#.','.#####*','..*....'],
+ baslangic:'while not bitis_burada():\n    # önün açıksa ilerle, değilse sağa dön\n',
+ ipucu:['bitis_burada() bayrağın üstündeysen True verir. not onu tersine çevirir.','if yol_acik(): ileri_git() değilse (else:) saga_don().']},
+{ad:'Kendi komutun',konu:'def ile fonksiyon',yon:1,par:11,amac:'Tuzaklara basma. Üç tuzağı aşmak için kendi atla() komutunu yaz.',
+ harita:['..*..*..*.','S.^..^..^F','..........'],
+ baslangic:'def atla():\n    # tuzağın üstünden dolaşan hareketleri buraya yaz\n    pass\n\n',
+ ipucu:['Tuzağı dolaşmak için: sola dön, ileri, sağa dön, 2 ileri, sağa dön, ileri, sola dön.','Bu 7 satırı def atla(): içine yaz. Sonra: for i in range(3): ileri_git() ve atla().']},
+{ad:'Karar ve komut',konu:'while, if ve fonksiyon',yon:1,par:13,amac:'Tuzaklar düzensiz yerlerde. Tuzak varsa atla(), yoksa ilerle.',
+ harita:['..*.*...*.*.','S.^.^...^.^F','............'],
+ baslangic:'def atla():\n    sola_don()\n    ileri_git()\n    saga_don()\n    ileri_git(2)\n    saga_don()\n    ileri_git()\n    sola_don()\n\n# Şimdi tuzak_onde() ile karar veren döngüyü yaz\n',
+ ipucu:['tuzak_onde() önündeki karede tuzak varsa True verir.','while not bitis_burada(): içinde if tuzak_onde(): atla() değilse ileri_git().']},
+{ad:'Liste',konu:'Liste ve for',yon:1,par:8,amac:'Komut listesini oku ve kahramana uygula: i = ileri, s = sağa dön, l = sola dön.',
+ harita:['S*.#','##.#','##*.','###F'],
+ baslangic:'komutlar = ["i", "i", "s", "i", "i", "l", "i", "s", "i"]\n# her komutu sırayla uygula\nfor k in komutlar:\n    \n',
+ ipucu:['for k in komutlar: listedeki her öğeyi sırayla k adıyla verir.','if k == "i": ... elif k == "s": ... else: ... ile hangi komut olduğuna karar ver.']},
+{ad:'Labirent',konu:'Hepsi bir arada',yon:1,par:5,amac:'Çıkış bayrağını bul. Her labirentte işleyen bir kural yaz: duvarı hep sağında tut.',
+ harita:['#########','#S..#...#','###.#.#.#','#.*.#.#.#','#.#####.#','#.#.*.#.#','#.#.#.#.#','#*..#..F#','#########'],
+ baslangic:'# Sağ el kuralı: önce sağa dön, yol kapalıysa yol açılana kadar sola dön\nwhile not bitis_burada():\n    \n',
+ ipucu:['Her adımda önce saga_don() yap. Önün kapalıysa while not yol_acik(): sola_don() ile açık yönü bul.','Sonra ileri_git(). Hepsi 5 satıra sığar.']}
+];
+KSEVIYE.forEach(L=>{L.g=L.harita.length;L.w=L.harita[0].length});
+const KAT={s:1,kod:{},hiz:1,calisiyor:false,konsol:[],sonuc:null,ipucu:false,tok:0,tabCik:false};
+const b64e=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t)));
+const b64d=t=>{try{return new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0)))}catch(_){return ''}};
+const kodVar=o=>!!o&&(!bulut||(o.dersler||[]).some(i=>{const d=D(i);return d&&d.kat=='Kodlama'&&(d.duzey||[]).includes('Lise')}));
+const kodSay=ad=>{const p=db.kodIlerleme?.[ad]||{};return {n:Object.keys(p).length,y:Object.values(p).reduce((a,x)=>a+(+x.yildiz||0),0)}};
+const kodKayitli=s=>{const k=db.kodIlerleme?.[kisi.ogrenci]?.[s]?.kod;return k?b64d(k):null};
+const kodMetni=s=>KAT.kod[s]??kodKayitli(s)??KSEVIYE[s-1].baslangic;
+const kodSatir=t=>t.split('\n').filter(x=>x.trim()&&!x.trim().startsWith('#')).length;
+const yildizlar=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+
+/* Python, ayrı bir işçide çalışır: sayfa donmaz, giriş bilgilerine erişemez */
+function kodIsci(){
+let py=null;
+const ILK=`
+import traceback
+class _Dur(Exception): pass
+def _c(ad):
+    r=_eylem(ad)
+    if isinstance(r,str): raise _Dur(r)
+    return r
+def ileri_git(adim=1):
+    if type(adim) is not int or adim<1: raise ValueError("adım sayısı 1 veya daha büyük bir tam sayı olmalı")
+    for _ in range(adim): _c('ileri')
+def sola_don(): _c('sol')
+def saga_don(): _c('sag')
+def yol_acik(): return bool(_c('yol'))
+def tuzak_onde(): return bool(_c('tuzak'))
+def bitis_burada(): return bool(_c('bitis'))
+def _girdi(*a): raise RuntimeError("input() bu atölyede kullanılamaz")
+_API={k:globals()[k] for k in ('ileri_git','sola_don','saga_don','yol_acik','tuzak_onde','bitis_burada')}
+_API['input']=_girdi
+def _satir(e):
+    n=None
+    for f in traceback.extract_tb(e.__traceback__):
+        if f.filename=='kod': n=f.lineno
+    return n
+def _calistir(kod):
+    ns=dict(_API); ns['__name__']='__main__'
+    try:
+        exec(compile(kod,'kod','exec'),ns)
+        return None
+    except SyntaxError as e:
+        ad='Girinti hatası' if isinstance(e,IndentationError) else 'Sözdizimi hatası'
+        return ('Satır '+str(e.lineno)+': ' if e.lineno else '')+ad+' ('+str(e.msg)+')'
+    except _Dur as e:
+        n=_satir(e)
+        return ('Satır '+str(n)+': ' if n else '')+str(e)
+    except BaseException as e:
+        n=_satir(e); m=str(e); t=type(e).__name__
+        if isinstance(e,NameError): m="'"+str(getattr(e,'name',''))+"' adı tanımlı değil. Yazımı kontrol et."
+        elif isinstance(e,ZeroDivisionError): m='Sıfıra bölme yapıldı.'
+        elif isinstance(e,RecursionError): m='Fonksiyon kendini sonsuza kadar çağırıyor.'
+        return ('Satır '+str(n)+': ' if n else '')+t+': '+m
+`;
+onmessage=async e=>{
+ const m=e.data;
+ if(m.t=='yukle'){
+  try{const {loadPyodide}=await import(m.taban+'pyodide.mjs');py=await loadPyodide({indexURL:m.taban});py.runPython(ILK);postMessage({t:'hazir'})}
+  catch(er){postMessage({t:'yukleme-hata',m:String(er)})}
+  return}
+ if(m.t=='calistir'){
+  try{
+   const grid=m.harita.map(r=>r.split('')),H=grid.length,W=grid[0].length,olaylar=[],cikti=[];
+   let x=0,y=0,d=m.yon,kalan=0,sayac=0;
+   grid.forEach((r,j)=>r.forEach((c,i)=>{if(c=='S'){x=i;y=j;grid[j][i]='.'}if(c=='*')kalan++}));
+   const dx=[0,1,0,-1],dy=[-1,0,1,0],h=(a,b)=>b<0||b>=H||a<0||a>=W?'#':grid[b][a];
+   py.globals.set('_eylem',ad=>{
+    if(++sayac>m.sinir)return 'Çok fazla hareket yapıldı; döngün hiç bitmiyor olabilir.';
+    if(ad=='sol'){d=(d+3)%4;olaylar.push({e:'d',d});return}
+    if(ad=='sag'){d=(d+1)%4;olaylar.push({e:'d',d});return}
+    if(ad=='bitis')return h(x,y)=='F';
+    const nx=x+dx[d],ny=y+dy[d],c=h(nx,ny);
+    if(ad=='yol')return c!='#';
+    if(ad=='tuzak')return c=='^';
+    if(c=='#')return 'Kahraman duvara çarptı.';
+    x=nx;y=ny;olaylar.push({e:'m',x,y,d});
+    if(c=='*'){grid[y][x]='.';kalan--;olaylar.push({e:'g',x,y})}
+    if(c=='^'){olaylar.push({e:'f'});return 'Kahraman tuzağa düştü.'}
+   });
+   py.setStdout({batched:s=>{if(cikti.length<40)cikti.push(s)}});
+   py.setStderr({batched:s=>{if(cikti.length<40)cikti.push(s)}});
+   const hata=py.globals.get('_calistir')(m.kod)||null;
+   postMessage({t:'sonuc',olaylar,hata,cikti,kalan,basari:!hata&&h(x,y)=='F'&&kalan==0,bayrak:h(x,y)=='F'});
+  }catch(er){postMessage({t:'sonuc',olaylar:[],hata:'İç hata: '+er,cikti:[],kalan:0,basari:false})}
+ }
+};
+}
+let kw=null,kwHazir=null,kwBekle=null;
+function kwAc(){
+ if(kwHazir)return kwHazir;
+ kwHazir=new Promise((ok,no)=>{
+  try{kw=new Worker(URL.createObjectURL(new Blob(['('+kodIsci.toString()+')()'],{type:'text/javascript'})),{type:'module'})}catch(e){return no(e)}
+  kw.onmessage=e=>{const m=e.data;if(m.t=='hazir')ok();else if(m.t=='yukleme-hata')no(new Error(m.m));else if(m.t=='sonuc'&&kwBekle)kwBekle(m)};
+  kw.onerror=()=>no(new Error('işçi'));
+  kw.postMessage({t:'yukle',taban:new URL('pyodide/',location.href).href});
+ });
+ kwHazir.catch(()=>{try{kw&&kw.terminate()}catch(_){}kw=null;kwHazir=null});
+ return kwHazir}
+function kwKapat(){try{kw&&kw.terminate()}catch(_){}kw=null;kwHazir=null;kwBekle=null}
+
+/* Çizim */
+const KT=L=>Math.max(28,Math.min(64,Math.floor(560/Math.max(L.w,L.g))));
+function kBaslangic(L){const s={x:0,y:0,d:L.yon,gems:new Set(),olu:false};L.harita.forEach((r,j)=>[...r].forEach((c,i)=>{if(c=='S'){s.x=i;s.y=j}if(c=='*')s.gems.add(i+','+j)}));return s}
+function kCiz(L,s,fx=s.x,fy=s.y){
+ const cv=document.getElementById('kcanvas');if(!cv)return;const g=cv.getContext('2d'),T=KT(L);
+ g.clearRect(0,0,cv.width,cv.height);
+ L.harita.forEach((r,j)=>[...r].forEach((c,i)=>{
+  const X=i*T,Y=j*T;
+  if(c=='#'){g.fillStyle='#232a4d';g.fillRect(X,Y,T,T);g.fillStyle='#303a6b';g.fillRect(X+2,Y+2,T-4,T*.38);g.fillStyle='#1a2040';g.fillRect(X,Y+T-4,T,4)}
+  else{g.fillStyle=(i+j)%2?'#e8edf8':'#f2f5fc';g.fillRect(X,Y,T,T)}
+  if(c=='F'){g.fillStyle='#0f9d8f';g.beginPath();g.arc(X+T/2,Y+T/2,T*.38,0,7);g.fill();g.fillStyle='#7ee8dc';g.beginPath();g.arc(X+T/2,Y+T/2,T*.26,0,7);g.fill();g.fillStyle='#fff';g.fillRect(X+T*.47,Y+T*.28,T*.05,T*.44);g.beginPath();g.moveTo(X+T*.52,Y+T*.28);g.lineTo(X+T*.74,Y+T*.38);g.lineTo(X+T*.52,Y+T*.48);g.fill()}
+  if(c=='^'){g.fillStyle='#d63a3a';for(let k=0;k<3;k++){g.beginPath();g.moveTo(X+T*(.12+k*.28),Y+T*.82);g.lineTo(X+T*(.26+k*.28),Y+T*.3);g.lineTo(X+T*(.4+k*.28),Y+T*.82);g.fill()}}
+  if(c=='S'){g.strokeStyle='#c7cde6';g.lineWidth=2;g.strokeRect(X+4,Y+4,T-8,T-8)}
+  if(s.gems.has(i+','+j)){const cx=X+T/2,cy=Y+T/2,r2=T*.26;g.fillStyle='#ffb02e';g.beginPath();g.moveTo(cx,cy-r2);g.lineTo(cx+r2,cy);g.lineTo(cx,cy+r2);g.lineTo(cx-r2,cy);g.fill();g.fillStyle='#ffe08a';g.beginPath();g.moveTo(cx,cy-r2);g.lineTo(cx+r2*.5,cy-r2*.2);g.lineTo(cx,cy);g.lineTo(cx-r2*.5,cy-r2*.2);g.fill()}
+ }));
+ const cx=(fx+.5)*T,cy=(fy+.5)*T,b=T*.34,v=[[0,-1],[1,0],[0,1],[-1,0]][s.d];
+ g.fillStyle=s.olu?'#8a8fa8':'#4f46e5';g.beginPath();g.roundRect(cx-b,cy-b,b*2,b*2,T*.14);g.fill();
+ g.fillStyle='#c9d4ff';g.beginPath();g.roundRect(cx-b*.72+v[0]*b*.2,cy-b*.72+v[1]*b*.2,b*1.44,b*1.44,T*.1);g.fill();
+ g.fillStyle='#1c1a2e';const px=-v[1],py=v[0];
+ for(const q of [-1,1]){g.beginPath();g.arc(cx+v[0]*b*.42+px*q*b*.34,cy+v[1]*b*.42+py*q*b*.34,T*.055,0,7);g.fill()}
+ g.fillStyle='#ff8a3d';g.beginPath();g.moveTo(cx+v[0]*(b+T*.12),cy+v[1]*(b+T*.12));g.lineTo(cx+v[0]*b+px*T*.1,cy+v[1]*b+py*T*.1);g.lineTo(cx+v[0]*b-px*T*.1,cy+v[1]*b-py*T*.1);g.fill();
+ if(s.olu){g.fillStyle='#d63a3a';g.font=`700 ${T*.5}px sans-serif`;g.textAlign='center';g.fillText('✕',cx,cy+T*.18)}
+}
+function kUygula(s,e){if(e.e=='m'){s.x=e.x;s.y=e.y;s.d=e.d}else if(e.e=='d')s.d=e.d;else if(e.e=='g')s.gems.delete(e.x+','+e.y);else if(e.e=='f')s.olu=true}
+function kAnim(L,olaylar,hiz,bitti){
+ const tok=++KAT.tok,s=kBaslangic(L),n=olaylar.length;let dur=[380,200,80,0][hiz];if(n&&dur*n>15000)dur=15000/n;
+ if(!dur||!n){olaylar.forEach(e=>kUygula(s,e));kCiz(L,s);return bitti()}
+ let i=0,t0=null,a=null;
+ const kare=ts=>{if(tok!=KAT.tok||!document.getElementById('kcanvas'))return;
+  if(i>=n){kCiz(L,s);return bitti()}
+  const e=olaylar[i];if(t0==null){t0=ts;a={x:s.x,y:s.y};kUygula(s,e)}
+  const sure=e.e=='m'?dur:dur*.5,p=Math.min(1,(ts-t0)/sure);
+  kCiz(L,s,e.e=='m'?a.x+(s.x-a.x)*p:s.x,e.e=='m'?a.y+(s.y-a.y)*p:s.y);
+  if(p>=1){i++;t0=null}
+  requestAnimationFrame(kare)};
+ requestAnimationFrame(kare)}
+
+/* Konsol */
+function kKonsol(){const k=document.getElementById('kkonsol');if(!k)return;k.innerHTML=KAT.konsol.map(([t,m])=>`<div class="k-${t}">${E(m)}</div>`).join('')||'<div class="k-bilgi">Kodunu yaz ve Çalıştır\'a bas.</div>';k.scrollTop=k.scrollHeight}
+function kYaz(t,m){KAT.konsol.push([t,m]);if(KAT.konsol.length>60)KAT.konsol.shift();kKonsol()}
+function kDurumBtn(){const b=document.getElementById('kcal');if(b){b.disabled=KAT.calisiyor;b.lastChild.textContent=KAT.calisiyor?' Çalışıyor…':' Çalıştır'}}
+function kSayac(){const t=document.getElementById('kkod'),n=document.getElementById('kno');if(!t||!n)return;n.textContent=Array.from({length:t.value.split('\n').length},(_,i)=>i+1).join('\n');n.scrollTop=t.scrollTop}
+
+async function kodCalistir(){
+ if(KAT.calisiyor)return;const L=KSEVIYE[KAT.s-1],t=document.getElementById('kkod');if(!t)return;
+ const kod=t.value,sev=KAT.s;KAT.kod[sev]=kod;KAT.calisiyor=true;KAT.sonuc=null;KAT.konsol=[];kDurumBtn();
+ const kapat=()=>{KAT.calisiyor=false;kDurumBtn()};
+ kYaz('bilgi',kw?'Çalışıyor…':'Python motoru hazırlanıyor… (ilk seferde birkaç saniye sürer)');
+ try{await kwAc()}catch(e){kYaz('hata','Python motoru bu sayfada açılamadı. Yayındaki siteden (internet bağlantısıyla) dene.');return kapat()}
+ const sonuc=await new Promise(ok=>{
+  const z=setTimeout(()=>{kwKapat();ok({olaylar:[],hata:'Kodun çok uzun sürdü; sonsuz bir döngü olabilir. Motor yeniden başlatıldı.',cikti:[],kalan:0,basari:false,zaman:true})},8000);
+  kwBekle=m=>{clearTimeout(z);kwBekle=null;ok(m)};
+  kw.postMessage({t:'calistir',kod,harita:L.harita,yon:L.yon,sinir:1500})});
+ KAT.konsol=[];
+ const hiz=+(document.getElementById('khiz')?.value??KAT.hiz);
+ kAnim(L,sonuc.olaylar,hiz,()=>{
+  if(sev!=KAT.s)return kapat();
+  sonuc.cikti.forEach(m=>kYaz('cikti',m));
+  if(sonuc.hata)kYaz('hata',sonuc.hata);
+  else if(!sonuc.basari)kYaz('uyari',!sonuc.bayrak?'Kahraman bitiş bayrağına ulaşmadı.':`Bayrağa ulaştın ama ${sonuc.kalan} kristal toplanmadı.`);
+  else{const satir=kodSatir(kod),y=satir<=L.par?3:satir<=L.par+3?2:1;
+   KAT.sonuc={y,satir};kYaz('basari',`Tebrikler! ${yildizlar(y)}  ·  ${satir} satır (3 yıldız için en fazla ${L.par})`);kodKaydet(sev,y,kod);
+   const sb=document.getElementById('ksonraki');if(sb)sb.hidden=sev>=KSEVIYE.length;const sk=document.getElementById('kseviyeler');if(sk)sk.innerHTML=kSeviyeDugmeleri();const oz=document.getElementById('kozet'),z=kodSay(kisi.ogrenci);if(oz)oz.textContent=`${z.n}/${KSEVIYE.length} seviye · ${z.y} ★`}
+  kapat()});
+}
+function kodKaydet(s,y,kod){const ad=kisi.ogrenci;if(!ad)return;const p=db.kodIlerleme[ad]||(db.kodIlerleme[ad]={}),eski=p[s];p[s]={yildiz:Math.max(y,eski?.yildiz||0),kod:b64e(kod),tarih:bugunStr()};degisti(300)}
+function kSeviyeDugmeleri(){const p=db.kodIlerleme?.[kisi.ogrenci]||{};return KSEVIYE.map((L,i)=>`<button data-a="kodseviye" data-v="${i+1}" class="${i+1==KAT.s?'on':''}" aria-label="Seviye ${i+1}: ${E(L.ad)}${p[i+1]?', '+p[i+1].yildiz+' yıldız':''}"><b>${i+1}</b>${p[i+1]?`<small>${'★'.repeat(p[i+1].yildiz)}</small>`:''}</button>`).join('')}
+function kodBlokVeli(o){if(!kodVar(o))return '';const {n,y}=kodSay(o.ad),p=db.kodIlerleme?.[o.ad]||{};
+ return blok('code-xml','Kod atölyesi',n?`<p><b>${n} / ${KSEVIYE.length}</b> seviye tamamlandı · <b>${y}</b> yıldız</p><div class="kod-yildizlar">${KSEVIYE.map((L,i)=>`<span class="${p[i+1]?'tamam':''}" title="${E(L.ad)}">${i+1}${p[i+1]?`<small>${'★'.repeat(p[i+1].yildiz)}</small>`:''}</span>`).join('')}</div>`:'<p class="mut">Henüz seviye tamamlanmadı.</p>')}
+function kodSayfa(o){
+ const L=KSEVIYE[KAT.s-1],T=KT(L),s=kodSay(o.ad);
+ const ref=[['ileri_git(n)','n adım ileri gider (n yazmazsan 1 adım)'],['sola_don()','sola döner'],['saga_don()','sağa döner'],['yol_acik()','önünde duvar yoksa True'],['tuzak_onde()','önünde tuzak varsa True'],['bitis_burada()','bayrağın üstündeysen True']];
+ return `<div class="kod"><p class="not">${I('info',16)} <span>Kodlar tarayıcında gerçek Python ile çalışır. Koduna ad, telefon gibi kişisel bilgi yazma.${bulut?'':' Örnek mod: ilerlemen kaydedilmez.'}</span></p>
+ <div class="kod-ust"><div class="chips" id="kseviyeler">${kSeviyeDugmeleri()}</div><span class="tag" id="kozet">${s.n}/${KSEVIYE.length} seviye · ${s.y} ★</span></div>
+ <div class="kod-ana"><section class="blok kod-sol"><h2>${I('flag',20)} Seviye ${KAT.s}: ${E(L.ad)}</h2><p><span class="tag">${E(L.konu)}</span></p><p>${E(L.amac)}</p>
+ <div class="kod-oyun"><canvas id="kcanvas" width="${L.w*T}" height="${L.g*T}" role="img" aria-label="Seviye haritası: ${L.w} sütun, ${L.g} satır"></canvas></div>
+ <div class="kod-arac"><label>${I('gauge',15)} Hız <select id="khiz"><option value="0">Yavaş</option><option value="1" selected>Normal</option><option value="2">Hızlı</option><option value="3">Anında</option></select></label><button class="btn o s" data-a="kodharita">${I('rotate-ccw',14)} Haritayı sıfırla</button></div>
+ <p class="mut k-lejant">${I('gem',13)} kristal: üstünden geçince toplanır · kırmızı sivri: tuzak · yeşil halka: bitiş</p></section>
+ <section class="blok kod-sag"><h2>${I('terminal',20)} Python kodun</h2>
+ <div class="kod-editor"><pre id="kno" aria-hidden="true"></pre><textarea id="kkod" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" maxlength="3000" aria-label="Python kodu">${E(kodMetni(KAT.s))}</textarea></div>
+ <small class="mut">Tab girinti ekler. Editörden çıkmak için Esc'ye bas, sonra Tab'a bas. Çalıştırmak için Ctrl+Enter.</small>
+ <div class="eylem sol"><button class="btn" id="kcal" data-a="kodcalistir">${I('play',16)}<span> Çalıştır</span></button><button class="btn o" data-a="kodsifirla">Başlangıç kodu</button><button class="btn o" data-a="kodipucu" aria-expanded="${KAT.ipucu}">${I('lightbulb',15)} İpucu</button><button class="btn yesil" id="ksonraki" data-a="kodsonraki" ${KAT.sonuc&&KAT.s<KSEVIYE.length?'':'hidden'}>Sonraki seviye</button></div>
+ ${KAT.ipucu?`<ul class="k-ipucu">${L.ipucu.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`:''}
+ <div id="kkonsol" role="log" aria-live="polite"></div>
+ <details class="k-ref"><summary>Kullanabileceğin komutlar</summary><ul>${ref.map(([a,b])=>`<li><code>${E(a)}</code> ${E(b)}</li>`).join('')}</ul></details></section></div></div>`}
+function kodSonra(){
+ const L=KSEVIYE[KAT.s-1];kCiz(L,kBaslangic(L));kKonsol();kSayac();kDurumBtn();const h=document.getElementById('khiz');if(h)h.value=KAT.hiz}
+document.addEventListener('input',e=>{if(e.target.id=='kkod'){KAT.kod[KAT.s]=e.target.value;kSayac()}});
+document.addEventListener('scroll',e=>{if(e.target.id=='kkod')document.getElementById('kno').scrollTop=e.target.scrollTop},true);
+document.addEventListener('change',e=>{if(e.target.id=='khiz')KAT.hiz=+e.target.value});
+document.addEventListener('keydown',e=>{const t=e.target;if(t.id!='kkod')return;
+ if(e.key=='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();return kodCalistir()}
+ if(e.key=='Escape'){KAT.tabCik=true;return}
+ if(e.key=='Tab'&&!e.shiftKey&&!KAT.tabCik){e.preventDefault();const a=t.selectionStart,b=t.selectionEnd;t.value=t.value.slice(0,a)+'    '+t.value.slice(b);t.selectionStart=t.selectionEnd=a+4;KAT.kod[KAT.s]=t.value;kSayac();return}
+ KAT.tabCik=false});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+ if(a=='tab'||a=='cikis'||a=='gir'){KAT.tok++;return}
+ if(!a.startsWith('kod'))return;
+ e.stopPropagation();
+ if(a=='kodcalistir'){return kodCalistir()}
+ if(a=='kodharita'){KAT.tok++;KAT.konsol=[];KAT.sonuc=null;kCiz(KSEVIYE[KAT.s-1],kBaslangic(KSEVIYE[KAT.s-1]));return kKonsol()}
+ if(a=='kodipucu'){KAT.ipucu=!KAT.ipucu;return kodYenile()}
+ if(a=='kodsifirla'){KAT.kod[KAT.s]=KSEVIYE[KAT.s-1].baslangic;KAT.konsol=[];KAT.sonuc=null;return kodYenile()}
+ if(a=='kodseviye'||a=='kodsonraki'){if(KAT.calisiyor)return toast('Çalışan kod bitince seviye değiştir');KAT.s=a=='kodsonraki'?Math.min(KSEVIYE.length,KAT.s+1):+v;KAT.konsol=[];KAT.sonuc=null;KAT.ipucu=false;return kodYenile()}
+},true);
+function kodYenile(){const y=scrollY;ciz();scrollTo(0,y)}
+
+function ciz(){const h=location.hash.slice(1);header();$('#serit').textContent=bulut?'Deneme sürümü: bilgiler sunucuda saklanır. Hukuki onay tamamlanmadan gerçek kişi, özellikle çocuk bilgisi girmeyin.':bulutVar&&!demo?'Deneme sürümü: dersler ve ücretler örnektir. Gerçek bilgi girmeyin.':'Örnek mod: tüm kişiler ve veriler örnektir. Değişiklikler sayfa yenilenince sıfırlanır.';$('#app').innerHTML=h=='giris'&&bulut?panelim():h=='sifre'&&bulut?sifreSayfa():h=='giris'?giris():h=='kayit'?kayit():h=='panel'?panelim():D(h)?detay(D(h)):ana();if(bulut)document.querySelectorAll('#app input[type=file]:not([data-foto])').forEach(i=>{i.disabled=true;i.title='Dosya yükleme henüz açık değil'});if(document.getElementById('kcanvas'))kodSonra()}
 function git(h){if(location.hash=='#'+h)ciz();else location.hash=h}
 document.addEventListener('click',e=>{
 const b=e.target.closest('[data-a]');if(!b)return;const v=b.dataset.v,a=b.dataset.a;
@@ -996,8 +1268,8 @@ function dersKur(r,ic){const d=temiz(r.data);return {...d,id:temizM(r.id),hoca:t
 async function derslerYukle(){const l=await istek('/rest/v1/dersler?select=*&order=sira,id',{token:null});db.dersler=l.map(r=>dersKur(r))}
 
 async function veriYukle(){
-const T=['dersler?order=sira,id','ders_ic','kurumlar?order=ad','hocalar?order=ad','veliler?order=ad','ogrenciler?order=ad','ogrenci_ozel','yoklama?order=ders,hafta,ogrenci','ders_notu?order=ders,hafta','odevler?order=id','teslimler?order=odev,ogrenci','degerlendirmeler?order=odev,ogrenci','kayitlar?order=ders,hafta','riza','odemeler?order=id',oturum&&rol=='admin'?'basvuru?order=id':null];
-const [dr,ic,ku,ho,ve,og,oz,yo,dn,od_,te,de,ka,rz,om,bv]=await Promise.all(T.map(t=>t?tumu(t+(t.includes('?')?'&':'?')+'select=*'):[]));
+const T=['dersler?order=sira,id','ders_ic','kurumlar?order=ad','hocalar?order=ad','veliler?order=ad','ogrenciler?order=ad','ogrenci_ozel','yoklama?order=ders,hafta,ogrenci','ders_notu?order=ders,hafta','odevler?order=id','teslimler?order=odev,ogrenci','degerlendirmeler?order=odev,ogrenci','kayitlar?order=ders,hafta','riza','odemeler?order=id',oturum&&rol=='admin'?'basvuru?order=id':null,'kod_ilerleme?order=ogrenci,seviye'];
+const [dr,ic,ku,ho,ve,og,oz,yo,dn,od_,te,de,ka,rz,om,bv,kp]=await Promise.all(T.map(t=>t?tumu(t+(t.includes('?')?'&':'?')+'select=*'):[]));
 const icM=Object.fromEntries(ic.map(r=>[r.ders,r.gunluk]));
 return ()=>{
 db.dersler=dr.map(r=>dersKur(r,icM[r.id]));
@@ -1013,13 +1285,14 @@ te.filter(t=>t.odev==r.id).forEach(t=>{const s=temiz(t.data),g=temiz(de.find(y=>
 return {...x,bicim:x.bicim||[],son:x.son||'',id:+r.id,ders:temizM(r.ders),hedef:r.hedef?temiz(r.hedef):null,dosya:null,teslim}});
 db.kayitlar=Object.fromEntries(ka.map(r=>[temizM(`${r.ders}|${r.hafta}`),{...temiz(r.data),dosya:null}]));
 db.riza=Object.fromEntries(rz.map(r=>[temizM(r.ogrenci),temiz(r.data)]));
+db.kodIlerleme={};kp.forEach(r=>{const a=temizM(r.ogrenci);(db.kodIlerleme[a]||(db.kodIlerleme[a]={}))[r.seviye]=temiz(r.data)});
 db.odemeler=om.map(r=>({...temiz(r.data),tutar:+r.data.tutar||0,ok:!!r.data.ok,id:+r.id,ogr:temizM(r.ogrenci)}));
 db.basvuru=bv.map(r=>({...temiz(r.data),ad:temizM(String(r.data.ad||'')),tip:temizM(String(r.data.tip||'')),_id:r.id}));
 iz=goruntu()}}
 
 /* Bellekteki veriyi tablo satırlarına çevirir. Her tablo: anahtar -> [anahtar alanları, satır] */
-const TABLO=['kurumlar','hocalar','veliler','ogrenciler','ogrenci_ozel','dersler','ders_ic','odevler','teslimler','degerlendirmeler','yoklama','ders_notu','kayitlar','riza','odemeler','basvuru'];
-const ANAHTAR={kurumlar:['ad'],hocalar:['ad'],veliler:['ad'],ogrenciler:['ad'],ogrenci_ozel:['ad'],dersler:['id'],ders_ic:['ders'],odevler:['id'],teslimler:['odev','ogrenci'],degerlendirmeler:['odev','ogrenci'],yoklama:['ders','hafta','ogrenci'],ders_notu:['ders','hafta'],kayitlar:['ders','hafta'],riza:['ogrenci'],odemeler:['id'],basvuru:['id']};
+const TABLO=['kurumlar','hocalar','veliler','ogrenciler','ogrenci_ozel','dersler','ders_ic','odevler','teslimler','degerlendirmeler','yoklama','ders_notu','kayitlar','riza','odemeler','basvuru','kod_ilerleme'];
+const ANAHTAR={kurumlar:['ad'],hocalar:['ad'],veliler:['ad'],ogrenciler:['ad'],ogrenci_ozel:['ad'],dersler:['id'],ders_ic:['ders'],odevler:['id'],teslimler:['odev','ogrenci'],degerlendirmeler:['odev','ogrenci'],yoklama:['ders','hafta','ogrenci'],ders_notu:['ders','hafta'],kayitlar:['ders','hafta'],riza:['ogrenci'],odemeler:['id'],basvuru:['id'],kod_ilerleme:['ogrenci','seviye']};
 function satirlar(){
 const S=Object.fromEntries(TABLO.map(t=>[t,[]]));
 db.kurumlar.forEach(({ad,...data})=>S.kurumlar.push({ad,data}));
@@ -1034,15 +1307,16 @@ new Set([...Object.keys(db.yoklama),...Object.keys(db.yokNot)]).forEach(k=>{cons
 Object.entries(db.dersNot).forEach(([k,metin])=>{const [ders,hafta]=k.split('|');S.ders_notu.push({ders,hafta:+hafta,metin})});
 Object.entries(db.kayitlar).forEach(([k,{dosya,...data}])=>{const [ders,hafta]=k.split('|');S.kayitlar.push({ders,hafta:+hafta,data})});
 Object.entries(db.riza).forEach(([ogrenci,data])=>S.riza.push({ogrenci,data}));
+Object.entries(db.kodIlerleme).forEach(([ogrenci,p])=>Object.entries(p).forEach(([seviye,data])=>S.kod_ilerleme.push({ogrenci,seviye:+seviye,data})));
 db.odemeler.forEach((p,i)=>{if(!p.id)p.id=Date.now()+i;const {id,ogr,...data}=p;S.odemeler.push({id,ogrenci:ogr,data})});
 db.basvuru.forEach(b=>{if(b._id)S.basvuru.push({id:b._id})});
 return S}
 function goruntu(){const S=satirlar();return new Map(TABLO.map(t=>[t,new Map(S[t].map(r=>{const x=temiz(r);return [JSON.stringify(ANAHTAR[t].map(a=>x[a])),JSON.stringify(x)]}))]))}
 /* Rolün yazabildiği tablolar: e=ekle, g=güncelle, s=sil (sunucudaki kurallar ayrıca denetler) */
-const YETKI={admin:{kurumlar:'egs',hocalar:'egs',veliler:'egs',ogrenciler:'egs',ogrenci_ozel:'egs',dersler:'egs',ders_ic:'egs',odevler:'egs',teslimler:'egs',degerlendirmeler:'egs',yoklama:'egs',ders_notu:'egs',kayitlar:'egs',riza:'s',odemeler:'egs',basvuru:'s'},
-kurum:{hocalar:'egs',veliler:'egs',ogrenciler:'egs',ogrenci_ozel:'egs',dersler:'eg',ders_ic:'egs',teslimler:'s',degerlendirmeler:'s',riza:'s'},
+const YETKI={admin:{kurumlar:'egs',hocalar:'egs',veliler:'egs',ogrenciler:'egs',ogrenci_ozel:'egs',dersler:'egs',ders_ic:'egs',odevler:'egs',teslimler:'egs',degerlendirmeler:'egs',yoklama:'egs',ders_notu:'egs',kayitlar:'egs',riza:'s',odemeler:'egs',basvuru:'s',kod_ilerleme:'s'},
+kurum:{hocalar:'egs',veliler:'egs',ogrenciler:'egs',ogrenci_ozel:'egs',dersler:'eg',ders_ic:'egs',teslimler:'s',degerlendirmeler:'s',riza:'s',kod_ilerleme:'s'},
 ogretmen:{dersler:'g',ders_ic:'eg',odevler:'egs',teslimler:'s',degerlendirmeler:'egs',yoklama:'egs',ders_notu:'egs',kayitlar:'egs'},
-ogrenci:{teslimler:'eg'},veli:{riza:'eg'}};
+ogrenci:{teslimler:'eg',kod_ilerleme:'eg'},veli:{riza:'eg'}};
 const filtre=(t,k)=>ANAHTAR[t].map((a,i)=>`${a}=eq.${encodeURIComponent(k[i])}`).join('&');
 const KISITABLO={kurumlar:'kurum',hocalar:'ogretmen',veliler:'veli',ogrenciler:'ogrenci'};
 async function esitle(){
