@@ -8,6 +8,3 @@ Eğitim platformu: ders vitrini ve admin, kurum, öğretmen, öğrenci, veli pan
 - Dosya ve video yükleme henüz yoktur; bağlantı (https://) kullanılır.
 
 **Not:** Dersler ve ücretler örnektir. Aydınlatma ve açık rıza metinleri taslaktır. Hukuki onay tamamlanmadan gerçek öğrenci veya veli bilgisi girmeyin.
-
-## Kod atölyesi (Lise)
-Lise kodlama öğrencileri için oyunlu Python görevleri (10 seviye). Python motoru (Pyodide 314.0.8) `pyodide/` klasöründen çalışır, dışarıdan dosya yüklenmez. İlerleme `kod_ilerleme` tablosuna (`supabase/003_kod_atolyesi.sql`) kaydedilir.
